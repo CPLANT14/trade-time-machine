@@ -1,0 +1,56 @@
+name: Daily values and deploy
+
+on:
+  schedule:
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pull new values from XO
+        id: update
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            OUT=data.json node update.mjs | tee /tmp/update.log
+            grep -q PARTIAL /tmp/update.log || exit 0
+          done
+          exit 1
+      - name: Save new values
+        if: steps.update.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || (git commit -m "Daily values" && git push)
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Flag a failed update
+        if: steps.update.outcome == 'failure'
+        run: exit 1
