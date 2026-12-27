@@ -41,8 +41,9 @@ body { background: #f7f7f7; }
 .tc .tc-reset { display: block; width: 100%; margin: -2px 0 12px; border: 1px solid #f6d5d9; border-radius: 4px; background: #fbecee; color: #a92835; padding: 7px 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
 .tc-who u { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; color: #3c434a; }
 .tc-who small, .tc-foot small { display: block; font-family: 'tc-fira', 'Fira Sans Condensed', sans-serif; font-size: 13px; }
-.tc-ring { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-.tc-ring i { font-style: normal; width: 19px; height: 19px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #1a6e9c; }
+.tc-rank-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none; min-width: 44px; line-height: 1; }
+.tc-rank-badge b { display: flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 5px; border: 1px solid #a7d3e7; border-radius: 4px; background: #e8f5fb; color: #1a6e9c; font-family: 'tc-fira', sans-serif; font-size: 11px; font-weight: 800; }
+.tc-rank-badge small { display: block; color: #6b7178; font-size: 9px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .tc-spark { width: 30px; height: 20px; flex: none; }
 .tc-val { font-weight: 800; font-size: 16px; color: #1a7bae; min-width: 40px; text-align: right; }
 .tc-noval { font-size: 12px; color: #a92835; max-width: 90px; line-height: 1.2; }
