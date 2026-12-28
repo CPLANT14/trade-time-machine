@@ -2,7 +2,12 @@ name: Daily values and deploy
 
 on:
   schedule:
+    # GitHub sometimes delays or drops a timer, so there are several a day.
+    # A run with nothing new just leaves the data as it is.
     - cron: "17 12 * * *"
+    - cron: "43 15 * * *"
+    - cron: "7 19 * * *"
+    - cron: "37 23 * * *"
   workflow_dispatch:
   push:
     branches: [main]
