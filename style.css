@@ -71,3 +71,9 @@ body { background: #f7f7f7; }
 .tc-even b { color: #1a7bae; } .tc-even em { font-style: normal; font-size: 18px; color: #4db3e9; }
 .tc .tc-note { margin-top: 16px; font-size: 12px; line-height: 1.5; color: #8b9096; text-align: center; }
 @media (max-width: 360px) { .tc-date > span { display: none; } }
+.tc-even-date { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid #eceeef; font-weight: 700; font-size: 14px; }
+.tc-even-date select { background: #fff; border: 1px solid #aaadb2; border-radius: 4px; padding: 0 6px; height: 40px; font-size: 16px; }
+.tc-even-date select:nth-of-type(2) { flex: 1; min-width: 0; }
+.tc-even-date.own select { border-color: #a92835; color: #a92835; }
+.tc .tc-even .tc-even-date button { display: block; flex-basis: 100%; width: auto; border: 0; border-radius: 20px; background: #eceeef; padding: 6px 10px; text-align: center; font-size: 13px; }
+@media (max-width: 360px) { .tc-even-date > span { display: none; } }
